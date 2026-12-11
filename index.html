@@ -77,6 +77,7 @@ body.tv header{height:360px;padding:0}body.tv .hero{padding-top:14px}body.tv h1{
 <style>header .tick{margin:8px 0 0}header .tick span{animation-duration:18s}</style>
 <style>.tiles .tile-obor{border-radius:20px;padding:22px 10px;white-space:normal;text-align:center}.tile-obor img{display:block;width:46px;height:46px;border-radius:11px;margin:0 auto 6px}.av{float:right;font-size:1.8rem;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#ffffff12;border:2px solid var(--g)}</style>
 <style id="cerah">
+.tiles>:nth-child(10){background:linear-gradient(140deg,#ff6a3d,#d7263d)!important}
 :root{--n:#14235c;--bg:#fff;--c:#fff;--x:#1c2452;--m:#5d6690;--g:#ffb300;--p:#ff3d6e;--t:#00a8a0}
 body{background:radial-gradient(500px 360px at 0 35%,#d9f4ff,transparent),radial-gradient(500px 360px at 100% 60%,#fff0c2,transparent),radial-gradient(500px 360px at 20% 90%,#ffe0ea,transparent),#fffdf8;color:var(--x)}
 header{background:radial-gradient(500px 340px at 50% 18%,#fff,transparent),linear-gradient(180deg,#ffe27a,#fff1bd 60%,#fffaf0);color:#14235c;position:relative;overflow:hidden}
@@ -147,12 +148,12 @@ const ADMIN=new URLSearchParams(location.search).has('urus');
 try{const s=ADMIN&&localStorage.getItem(KEY);if(s)D={...D,...JSON.parse(s)}}catch(e){}
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const OBOR='https://sekolah-kebangsaan-langkawi.github.io/LAMAN-PEMBELAJARAN-KENDIRI-SK-LANGKAWI/';
-const TABS={utama:'✨ Utama',papan:'📌 Papan Kenyataan',aktiviti:'🎉 Aktiviti',umum:'📢 Pengumuman',takwim:'🗓️ Takwim',cuti:'🌙 Cuti Umum',keputusan:'🏆 Keputusan',video:'🎬 Video',pentadbir:'👥 Pentadbir'};
-const F={cuti:[['nama','Nama cuti'],['tarikh','Tarikh','date']],pentadbir:[['nama','Nama'],['jawatan','Jawatan']],papan:[['tajuk','Tajuk'],['isi','Maklumat','area'],['kategori','Kategori'],['tarikh','Tarikh','date']],
+const TABS={utama:'✨ Utama',papan:'📌 Papan Kenyataan',aktiviti:'🎉 Aktiviti',umum:'📢 Pengumuman',takwim:'🗓️ Takwim',cuti:'🌙 Cuti Umum',keputusan:'🏆 Pencapaian',video:'🎬 Video',tvpss:'📺 TV PSS',pentadbir:'👥 Pentadbir'};
+const F={tvpss:[['tajuk','Tajuk siaran'],['url','Pautan YouTube atau Google Drive','url'],['tarikh','Tarikh','date']],cuti:[['nama','Nama cuti'],['tarikh','Tarikh','date']],pentadbir:[['nama','Nama'],['jawatan','Jawatan']],papan:[['tajuk','Tajuk'],['isi','Maklumat','area'],['kategori','Kategori'],['tarikh','Tarikh','date']],
 aktiviti:[['tajuk','Nama aktiviti'],['tarikh','Tarikh','date'],['tempat','Tempat'],['isi','Keterangan','area'],['gambar','Gambar (pilihan)','file']],
 umum:[['tajuk','Tajuk'],['isi','Pengumuman','area'],['tarikh','Tarikh','date'],['penting','Penting?','check']],
 takwim:[['mula','Tarikh mula','date'],['tamat','Tarikh tamat (pilihan)','date'],['acara','Acara'],['jenis','Jenis']],
-keputusan:[['pertandingan','Pertandingan'],['kategori','Kategori'],['tarikh','Tarikh','date'],['johan','Johan'],['kedua','Naib johan'],['ketiga','Ketiga']],
+keputusan:[['pertandingan','Pertandingan / pencapaian'],['kategori','Kategori'],['tarikh','Tarikh','date'],['johan','Johan'],['kedua','Naib johan'],['ketiga','Ketiga']],
 video:[['tajuk','Tajuk video'],['url','Pautan YouTube atau Google Drive','url'],['tarikh','Tarikh','date']]};
 const tg=d=>d?new Date(d+'T00:00').toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'}):'';
 const yt=u=>(String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
@@ -166,8 +167,8 @@ function card(k,x,i){
  if(k==='cuti'){const d=new Date(x.tarikh+'T00:00');h=`<div class="when"><div class="day"><b>${d.getDate()}</b><span>${d.toLocaleDateString('ms-MY',{month:'short'})}</span></div><div><h3>${E(x.nama)}</h3><div class="m">${d.toLocaleDateString('ms-MY',{weekday:'long'})}, ${tg(x.tarikh)}</div></div></div>`}
  if(k==='umum')h=(/^[\w.-]+\.(jpe?g|png)$/i.test(x.gambar||'')?`<a href="${E(x.gambar)}" target="_blank" rel="noopener"><img class="poster" src="${E(x.gambar)}" alt="${E(x.tajuk)}"></a>`:'')+`${x.penting?'<span class="tag">❗ PENTING</span>':''}<h3>${E(x.tajuk)}</h3><p>${E(x.isi)}</p><div class="m">${tg(x.tarikh)}</div>`;
  if(k==='takwim'){const d=new Date(x.mula+'T00:00');h=`<div class="when"><div class="day"><b>${d.getDate()}</b><span>${d.toLocaleDateString('ms-MY',{month:'short'})}</span></div><div><span class="tag">${E(x.jenis||'Acara')}</span><h3>${E(x.acara)}</h3><div class="m">${tg(x.mula)}${x.tamat?' – '+tg(x.tamat):''}</div></div></div>`}
- if(k==='keputusan')h=`<span class="tag">${E(x.kategori||'Keputusan')}</span><h3>${E(x.pertandingan)}</h3><div class="m">${tg(x.tarikh)}</div><div class="win w1">🥇 ${E(x.johan)}</div><div class="win">🥈 ${E(x.kedua)}</div><div class="win">🥉 ${E(x.ketiga)}</div>`;
- if(k==='video'){const v=yt(x.url),emb=v&&location.hostname.endsWith('github.io');
+ if(k==='keputusan')h=`<span class="tag">${E(x.kategori||'Pencapaian')}</span><h3>${E(x.pertandingan)}</h3><div class="m">${tg(x.tarikh)}</div>${x.johan?`<div class="win w1">🥇 ${E(x.johan)}</div>`:''}${x.kedua?`<div class="win">🥈 ${E(x.kedua)}</div>`:''}${x.ketiga?`<div class="win">🥉 ${E(x.ketiga)}</div>`:''}`;
+ if(k==='video'||k==='tvpss'){const v=yt(x.url),emb=v&&location.hostname.endsWith('github.io');
   h=(emb?`<iframe src="https://www.youtube.com/embed/${v}" allowfullscreen title="${E(x.tajuk)}"></iframe>`:'')+`<h3>${E(x.tajuk)}</h3><div class="m">${tg(x.tarikh)}</div><p><a class="btn" target="_blank" rel="noopener" href="${E(safe(x.url))}">▶️ Tonton video</a></p>`}
  return `<div class="card ${x.penting?'p':''}">${del}${h}</div>`}
 const head=t=>`<h2>${t}</h2>`;
@@ -180,7 +181,7 @@ function home(){
   h+=`<div class="feat"><div class="eyebrow">${n>0?'⏳ Kiraan detik':'🎊 Sedang berlangsung'}</div><div><h3>${E(up[0].acara)}</h3>📅 ${tg(up[0].mula)}${up[0].tamat?' – '+tg(up[0].tamat):''}</div>${n>0?`<div class="cd" data-to="${E(up[0].mula)}"></div>`:''}</div>`}
  h+='<div class="tiles">'+Object.entries(TABS).slice(1).map(([k,v])=>{const [i,...r]=v.split(' ');return `<button data-t="${k}"><i>${i}</i>${r.join(' ')}</button>`}).join('')+`<a class="btn tile-obor" href="${OBOR}" target="_blank" rel="noopener"><img src="obor.png" alt="">Belajar Digital (OBOR)</a></div>`;
  const latest=k=>D[k].map((x,i)=>[x,i]).sort((a,b)=>String(b[0].tarikh).localeCompare(String(a[0].tarikh))).slice(0,3);
- for(const k of ['umum','aktiviti','papan','keputusan','video'])if(D[k].length)h+=head(TABS[k])+'<div class="grid">'+latest(k).map(([x,i])=>card(k,x,i).replace(/<button class="del"[^>]*>✕<\/button>/,'')).join('')+'</div>';
+ for(const k of ['umum','aktiviti','papan','keputusan','video','tvpss'])if(D[k].length)h+=head(TABS[k])+'<div class="grid">'+latest(k).map(([x,i])=>card(k,x,i).replace(/<button class="del"[^>]*>✕<\/button>/,'')).join('')+'</div>';
  if(D.pentadbir.length)h+=head('👥 Pentadbir Sekolah')+'<div class="grid">'+D.pentadbir.map(x=>card('pentadbir',x,0).replace(/<button class="del"[^>]*>✕<\/button>/,'')).join('')+'</div>';
  if(up.length>1)h+=head('🗓️ Takwim Seterusnya')+'<div class="grid">'+up.slice(1,4).map(x=>card('takwim',x,0).replace(/<button class="del"[^>]*>✕<\/button>/,'')).join('')+'</div>';
  $('main').innerHTML=h;count();
